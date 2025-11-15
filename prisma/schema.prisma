@@ -439,6 +439,8 @@ model dashapp_athlete {
     dashapp_athlete_socialmedia_platform_primary   dashapp_athlete_socialmedia_platform_primary[]
     dashapp_athlete_socialmedia_platform_secondary dashapp_athlete_socialmedia_platform_secondary[]
     dashapp_athlete_association                    dashapp_athlete_association[]
+    athlete_roi_data_points                        athlete_roi_data_points[]
+    athlete_roi_score                              athlete_roi_score[]
 
     @@index([agency_id], map: "dashapp_athlete_agency_id_50deebaa")
     @@index([modified_by_id], map: "dashapp_athlete_modified_by_id_b04f0216")
@@ -1820,6 +1822,52 @@ model refresh_token {
     token        String    @unique
     user_id      BigInt
     auth_user    auth_user @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model athlete_roi_data_points {
+    id                         BigInt          @id @default(autoincrement())
+    followers                  Int
+    engagement_rate            Decimal         @db.Decimal(5, 2) // Percentage with two decimal places
+    past_appearances           Decimal         @db.Decimal(5, 2) // Percentage with two decimal places
+    upcoming_tier1_appearances Int
+    upcoming_tier2_appearances Int
+    upcoming_tier3_appearances Int
+    upcoming_tier4_appearances Int
+    endorsements_count         Int
+    online_mentions            Int
+    current_form_score         Decimal         @db.Decimal(3, 1) // Score between 0-10
+    fitness_score              Decimal         @db.Decimal(3, 1) // Physical & mental fit score between 0-10
+    career_stage_score         Decimal         @db.Decimal(3, 1) // Score between 0-10
+    coach_support_score        Decimal         @db.Decimal(3, 1) // Score between 0-10
+    affinity_index_score       Decimal         @db.Decimal(3, 1) // Score between 0-10
+    brand_safety_score         Decimal         @db.Decimal(3, 1) // Score between 0-10
+    marketability_score        Decimal         @db.Decimal(3, 1) // Score between 0-10
+    created_date               DateTime        @default(now())
+    modified_date              DateTime        @updatedAt
+    athlete_id                 BigInt
+    dashapp_athlete            dashapp_athlete @relation(fields: [athlete_id], references: [id], onDelete: Cascade)
+
+    @@index([followers], map: "athlete_roi_followers_idx")
+    @@index([engagement_rate], map: "athlete_roi_engagement_rate_idx")
+    @@index([athlete_id], map: "athlete_roi_athlete_id_idx")
+}
+
+model athlete_roi_score {
+    id                BigInt          @id @default(autoincrement())
+    followers         Decimal         @db.Decimal(3, 1) // Score between 0-10
+    engagement_rate   Decimal         @db.Decimal(3, 1) // Score between 0-10
+    past_appearances  Decimal         @db.Decimal(3, 1) // Score between 0-10
+    upcoming_activity Decimal         @db.Decimal(3, 1) // Score between 0-10
+    endorsement_count Decimal         @db.Decimal(3, 1) // Score between 0-10
+    media_coverage    Decimal         @db.Decimal(3, 1) // Score between 0-10
+    success_potential Decimal         @db.Decimal(3, 1) // Score between 0-10
+    affinity_index    Decimal         @db.Decimal(3, 1) // Score between 0-10
+    brand_safety      Decimal         @db.Decimal(3, 1) // Score between 0-10
+    marketability     Decimal         @db.Decimal(3, 1) // Score between 0-10
+    athlete_id        BigInt
+    dashapp_athlete   dashapp_athlete @relation(fields: [athlete_id], references: [id], onDelete: Cascade)
+
+    @@index([athlete_id], map: "athlete_roi_score_athlete_id_idx")
 }
 
 enum role {
