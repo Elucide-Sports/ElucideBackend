@@ -33,6 +33,7 @@ export class AthleteResponseDTO {
   };
   createdDate?: Date | null;
   modifiedDate?: Date | null;
+  lastDataPointFetch?: Date | null
   primaryKeyMarket?: {
     id?: string;
     name?: string;
@@ -228,6 +229,7 @@ export class AthleteResponseDTO {
     };
     athleteDTO.createdDate = athleteDetails.created_date;
     athleteDTO.modifiedDate = athleteDetails.modified_date;
+    athleteDTO.lastDataPointFetch = athleteDetails.last_data_point_fetched
     athleteDTO.age = athleteDetails.dashapp_athlete_target_age.map((age) => ({
       id: age.dashapp_age?.id.toString(),
       name: age.dashapp_age?.age_range,

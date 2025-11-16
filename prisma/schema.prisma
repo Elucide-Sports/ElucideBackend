@@ -396,6 +396,7 @@ model dashapp_athlete {
     id                                             BigInt                                           @id @default(autoincrement())
     created_date                                   DateTime?                                        @default(now())
     modified_date                                  DateTime                                         @updatedAt
+    last_data_point_fetched                        DateTime?
     athlete_name                                   String                                           @unique(map: "sqlite_autoindex_dashapp_athlete_1") @db.VarChar(512)
     nationality_id                                 BigInt?
     instagram                                      String?                                          @db.VarChar(512)
